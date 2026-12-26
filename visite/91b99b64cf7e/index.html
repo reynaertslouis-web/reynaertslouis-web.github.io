@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visite privée — Louis Reynaerts Architecture</title>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<style>
+@font-face{font-family:"EB Garamond";font-weight:400 800;src:url("garamond.woff2") format("woff2")}
+html,body{margin:0;height:100%;background:#f7f5f2;color:#111}
+main{min-height:100%;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;box-sizing:border-box;text-align:center}
+h1{margin:0;font:400 clamp(26px,5vw,38px)/1.15 "EB Garamond",Georgia,serif;letter-spacing:.01em}
+p{margin:0;font:15px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#555;max-width:36em}
+#b{width:180px;height:1px;background:rgba(17,17,17,.18)}#b i{display:block;height:1px;width:0;background:#111}
+</style></head><body><main><h1>Louis Reynaerts Architecture</h1><div id="b"><i></i></div><p id="m" role="status">Préparation de la visite…</p></main>
+<script>
+/* Les fichiers .bin sont chiffrés (AES-256-GCM). La clé est la partie du lien après le # : elle n'est jamais envoyée au serveur. */
+(async()=>{
+const N={"page": "00.bin", "bleu_4k.jpg": "01.bin", "nuit_4k.jpg": "02.bin", "bleu_8k.jpg": "03.bin", "nuit_8k.jpg": "04.bin", "feu_masque.png": "05.bin", "feu.jpg": "06.bin", "feu_nuit.jpg": "07.bin", "fumee_masque.png": "08.bin", "masque_eau_27.jpg": "09.bin", "masque_ciel_27.jpg": "10.bin", "vent_33.jpg": "11.bin", "vent_nuit_33.jpg": "12.bin"},total=3055725,bar=document.querySelector('#b i'),msg=document.getElementById('m');let got=0,key;
+const fin=t=>{msg.textContent=t;document.getElementById('b').style.visibility='hidden'};
+addEventListener('hashchange',()=>location.reload());
+const k=location.hash.slice(1);
+if(!k)return fin('Ce lien est incomplet. Merci d’ouvrir le lien complet reçu par e-mail.');
+try{key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt'])}catch(e){return fin('Ce lien n’est pas valide. Merci de vérifier qu’il est complet.')}
+const lire=async(n,suivi)=>{const r=await fetch(N[n]);if(!r.ok)throw new Error('reseau');let d;
+  if(suivi&&r.body){const R=r.body.getReader(),P=[];let l=0;for(;;){const{done,value}=await R.read();if(done)break;P.push(value);l+=value.length;got+=value.length;bar.style.width=Math.min(100,got/total*100)+'%'}d=new Uint8Array(l);let o=0;for(const p of P){d.set(p,o);o+=p.length}}
+  else d=new Uint8Array(await r.arrayBuffer());
+  return crypto.subtle.decrypt({name:'AES-GCM',iv:d.subarray(0,12),additionalData:new TextEncoder().encode(n)},key,d.subarray(12))};
+const cache={};window.LRA=(n,s)=>cache[n]||(cache[n]=lire(n,s).then(b=>URL.createObjectURL(new Blob([b],{type:n.endsWith('png')?'image/png':'image/jpeg'}))).catch(e=>{delete cache[n];throw e}));
+try{const[p]=await Promise.all([lire('page',true),window.LRA('bleu_4k.jpg',true)]);const h=new TextDecoder().decode(p);document.open();document.write(h);document.close()}
+catch(e){fin(e&&e.name==='OperationError'?'Ce lien n’est pas valide. Merci de vérifier qu’il est complet.':'La visite n’a pas pu se charger. Merci de réessayer dans un instant.')}
+})();
+</script></body></html>
