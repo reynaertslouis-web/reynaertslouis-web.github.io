@@ -371,6 +371,13 @@ body{
   .contact-offer{font-size:.9rem;margin:.5rem 0 1.8rem}
   .page-footer{margin-top:4rem}
 }
+
+/* mobile : la barre de contact n'est plus fixée à l'écran, elle est posée tout en bas de la page (Louis 2027-01-01) */
+@media (max-width:640px){
+  body{position:relative;min-height:100vh;min-height:100dvh}
+  .bottombar{position:absolute}
+}
+@media (max-width:350px){.bottombar{padding-left:.55rem;padding-right:.55rem}}
 </style>
 <script type="application/ld+json">
 {

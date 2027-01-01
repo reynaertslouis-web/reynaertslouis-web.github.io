@@ -1172,6 +1172,19 @@ html.splash-interactive #imm-sec.show{pointer-events:auto}
   .mp-imm .imm-h{font-size:1.32rem;margin-bottom:.9rem}
   .mp-imm .imm-go{font-size:.86rem}
 }
+/* mobile : calque graphique permanent pour les éléments qui s'effacent au défilement.
+   Sans lui, Safari crée puis détruit le calque à chaque passage et repeint la photo : clignotement */
+@media (max-width:640px){
+  #mobile-projects .mp-item>*{will-change:opacity}
+  #mobile-projects .mp-imm{-webkit-tap-highlight-color:transparent}
+  #mobile-projects .mp-imm .mp-media{background:#2a2622}
+}
+/* mobile : la barre de contact n'est plus fixée à l'écran, elle est posée tout en bas de la page (Louis 2027-01-01) */
+@media (max-width:640px){
+  body{position:relative}
+  .splash-bottombar{position:absolute}
+}
+@media (max-width:350px){.splash-bottombar{padding-left:.55rem;padding-right:.55rem}}
 /* temps de défilement réservé au passage Immersion → Projets */
 .imm-spacer{height:130vh;background:var(--bg)}
 @media (max-width:640px){.imm-spacer{display:none}}
@@ -1438,7 +1451,7 @@ html.ac-js #contact.ac-in .contact-cta{transition-delay:.46s}
      liste, jamais une superposition par z-index. -->
 <section id="mobile-projects">
   <a class="mp-item mp-imm" href="immersion.html">
-    <span class="mp-media"><img src="images/immersion-seance-atelier-1920.jpg" srcset="images/immersion-seance-atelier-1200.jpg 1200w, images/immersion-seance-atelier-1920.jpg 1920w, images/immersion-seance-atelier.jpg 2720w" sizes="200vw" alt="Séance Immersion à l’atelier de Louis Reynaerts Architecture" width="2720" height="1530" loading="lazy" decoding="async">
+    <span class="mp-media"><img src="images/immersion-seance-atelier-1920.jpg" srcset="images/immersion-seance-atelier-1200.jpg 1200w, images/immersion-seance-atelier-1920.jpg 1920w, images/immersion-seance-atelier.jpg 2720w" sizes="145vw" alt="Séance Immersion à l’atelier de Louis Reynaerts Architecture" width="2720" height="1530" loading="lazy" decoding="sync">
     <span class="is-txt"><span class="imm-k2">Immersion <em class="imm-by">by Louis Reynaerts Architecture</em></span><span class="imm-h">Plongez au cœur de votre projet</span><span class="imm-go">Découvrir l’expérience →</span></span></span>
   </a>
   <div class="mp-head"><p class="ac-k">Projets</p><p class="mp-title">Nos dernières réalisations</p></div>
@@ -2048,19 +2061,27 @@ if(topLogo){
   if(!window.matchMedia||!matchMedia('(max-width:640px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   var items=[].slice.call(document.querySelectorAll('#mobile-projects .mp-item'));
   var parts=items.map(function(it){return [].slice.call(it.children)});
-  var tick=false;
-  function f(){
-    tick=false;
-    var top=72;
-    items.forEach(function(it,i){
-      var r=it.getBoundingClientRect();
-      var o=Math.max(0,Math.min(1,(r.bottom-top)/(r.height*.75)));
-      var v=o<1?String(Math.round(o*1000)/1000):'';
-      parts[i].forEach(function(c){c.style.opacity=v});
-    });
+  /* l'opacité rejoint sa cible en douceur, image par image : même si le téléphone
+     n'envoie la position de défilement que par à-coups, le fondu reste continu */
+  var cur=[], actif=false, t0=0;
+  function cible(it){
+    var r=it.getBoundingClientRect();
+    var o=Math.max(0,Math.min(1,(r.bottom-72)/(r.height*.75)));
+    return o*o*(3-2*o);
   }
-  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(f)}},{passive:true});
-  addEventListener('resize',f); f();
+  function pas(t){
+    var k=1-Math.exp(-Math.min(50,Math.max(0,t-t0))/70), bouge=false; t0=t;
+    var buts=items.map(cible);
+    items.forEach(function(it,i){
+      var d=buts[i]-cur[i]; if(!d) return;
+      if(Math.abs(d)<.003) cur[i]=buts[i]; else { cur[i]+=d*k; bouge=true; }
+      parts[i].forEach(function(c){c.style.opacity=cur[i].toFixed(4)});
+    });
+    if(bouge) requestAnimationFrame(pas); else actif=false;
+  }
+  function go(){ if(!actif){ actif=true; t0=performance.now(); requestAnimationFrame(pas); } }
+  items.forEach(function(it,i){ cur[i]=cible(it); parts[i].forEach(function(c){c.style.opacity=cur[i].toFixed(4)}); });
+  addEventListener('scroll',go,{passive:true}); addEventListener('resize',go);
 })();
 </script>
 
