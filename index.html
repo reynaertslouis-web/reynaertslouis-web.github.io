@@ -1552,14 +1552,39 @@ html.ac-js #contact.ac-in .contact-cta{transition-delay:.46s}
 var menuToggleBtn = document.getElementById('splash-top-menu');
 var menuOverlay = null;
 
+// Sur mobile, le menu n'est pas en position:fixed : Safari iPhone peint une bande unie derrière sa
+// barre dès qu'un calque fixed touche le bas de l'écran, et la garde un instant après la fermeture.
+// Le menu est donc posé dans la page, à la hauteur visible, et le défilement est bloqué tant qu'il est ouvert.
+function poserMenu(m){
+  m.liberer = function(){};
+  if(!window.matchMedia || !matchMedia('(max-width:640px)').matches) return;
+  var fin = document.documentElement.scrollHeight;
+  function place(){
+    var y = Math.max(0, window.scrollY), h = window.innerHeight, e = Math.max(0, Math.min(200, fin - y - h));
+    m.style.top = y + 'px'; m.style.height = (h + e) + 'px'; m.style.paddingBottom = 'calc(2.5rem + ' + e + 'px)';
+  }
+  m.style.position = 'absolute'; m.style.bottom = 'auto'; place();
+  addEventListener('scroll', place, {passive:true}); addEventListener('resize', place);
+  m.addEventListener('touchmove', function(ev){ ev.preventDefault(); }, {passive:false});
+  m.liberer = function(){ place(); removeEventListener('scroll', place); removeEventListener('resize', place); m.style.pointerEvents = 'none'; };
+}
+
 function closeMenu(){
   if(!menuOverlay) return;
   var overlay = menuOverlay;
   var cross = overlay.querySelector('.menu-cross');
   if(cross) cross.classList.remove('is-open');
+  overlay.liberer();
   overlay.style.opacity = '0';
   setTimeout(function(){ overlay.remove(); }, 380);
   menuOverlay = null;
+}
+
+// ordinateur : le menu se ferme pendant que la page défile ; mobile : la page se place
+// sous le menu encore opaque, puis le menu s'efface sur la bonne section
+function allerPuisFermer(aller){
+  if(window.matchMedia && matchMedia('(max-width:640px)').matches){ aller('instant'); closeMenu(); }
+  else { closeMenu(); aller('smooth'); }
 }
 
 function openMenu(){
@@ -1586,6 +1611,7 @@ function openMenu(){
     <a href="faq.html" class="menu-link-faq" style="text-decoration:none;display:block">FAQ</a>
     <button class="menu-cross" aria-label="Fermer le menu" style="position:fixed;left:${cx}px;top:${cy}px"><span></span><span></span></button>
   `;
+  poserMenu(m);
   document.body.appendChild(m);
   menuOverlay = m;
   var cross = m.querySelector('.menu-cross');
@@ -1599,25 +1625,26 @@ function openMenu(){
   var projetsBtn = m.querySelector('[data-action="projets"]');
   if(projetsBtn){
     projetsBtn.addEventListener('click', function(){
-      closeMenu();
-      window.scrollTo({top: window.immH ? window.immH() : 0, behavior: 'smooth'});
+      allerPuisFermer(function(b){ window.scrollTo({top: window.immH ? window.immH() : 0, behavior: b}); });
     });
   }
   var approcheBtn = m.querySelector('[data-action="approche"]');
   if(approcheBtn){
     approcheBtn.addEventListener('click', function(){
-      closeMenu();
-      window.immSkip = Date.now();
-      var target = window.scrollThreshold ? window.scrollThreshold() : 0;
-      window.scrollTo({top: target, behavior: 'smooth'});
+      allerPuisFermer(function(b){
+        window.immSkip = Date.now();
+        var target = window.scrollThreshold ? window.scrollThreshold() : 0;
+        window.scrollTo({top: target, behavior: b});
+      });
     });
   }
   var contactBtn = m.querySelector('[data-action="contact"]');
   if(contactBtn){
     contactBtn.addEventListener('click', function(){
-      closeMenu();
-      var contactSection = document.getElementById('contact');
-      window.immSkip = Date.now(); if(contactSection) contactSection.scrollIntoView({behavior: 'smooth', block: 'start'});
+      allerPuisFermer(function(b){
+        var contactSection = document.getElementById('contact');
+        window.immSkip = Date.now(); if(contactSection) contactSection.scrollIntoView({behavior: b, block: 'start'});
+      });
     });
   }
   // laisse le premier rendu (état "+" / opacité 0) s'appliquer avant de

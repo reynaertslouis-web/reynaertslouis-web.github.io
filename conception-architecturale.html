@@ -513,11 +513,29 @@ body{
 var menuToggleBtn = document.getElementById('menu-toggle');
 var menuOverlay = null;
 
+// Sur mobile, le menu n'est pas en position:fixed : Safari iPhone peint une bande unie derrière sa
+// barre dès qu'un calque fixed touche le bas de l'écran, et la garde un instant après la fermeture.
+// Le menu est donc posé dans la page, à la hauteur visible, et le défilement est bloqué tant qu'il est ouvert.
+function poserMenu(m){
+  m.liberer = function(){};
+  if(!window.matchMedia || !matchMedia('(max-width:640px)').matches) return;
+  var fin = document.documentElement.scrollHeight;
+  function place(){
+    var y = Math.max(0, window.scrollY), h = window.innerHeight, e = Math.max(0, Math.min(200, fin - y - h));
+    m.style.top = y + 'px'; m.style.height = (h + e) + 'px'; m.style.paddingBottom = 'calc(2.5rem + ' + e + 'px)';
+  }
+  m.style.position = 'absolute'; m.style.bottom = 'auto'; place();
+  addEventListener('scroll', place, {passive:true}); addEventListener('resize', place);
+  m.addEventListener('touchmove', function(ev){ ev.preventDefault(); }, {passive:false});
+  m.liberer = function(){ place(); removeEventListener('scroll', place); removeEventListener('resize', place); m.style.pointerEvents = 'none'; };
+}
+
 function closeMenu(){
   if(!menuOverlay) return;
   var overlay = menuOverlay;
   var cross = overlay.querySelector('.menu-cross');
   if(cross) cross.classList.remove('is-open');
+  overlay.liberer();
   overlay.style.opacity = '0';
   setTimeout(function(){ overlay.remove(); }, 380);
   menuOverlay = null;
@@ -537,6 +555,7 @@ function openMenu(){
     <a href="faq.html" class="menu-link-faq" style="text-decoration:none;display:block">FAQ</a>
     <button class="menu-cross" aria-label="Fermer le menu" style="position:fixed;left:${cx}px;top:${cy}px"><span></span><span></span></button>
   `;
+  poserMenu(m);
   document.body.appendChild(m);
   menuOverlay = m;
   var cross = m.querySelector('.menu-cross');
