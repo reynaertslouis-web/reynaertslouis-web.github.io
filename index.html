@@ -1326,7 +1326,18 @@ html.ac-js #contact.ac-in .contact-cta{transition-delay:.46s}
 /* Approche : l'expérience en chapeau, puis le parcours de Louis, un ton plus discret */
 #approche .approche-text p:first-child,#approche .approche-text .ap-studio{text-wrap:balance}
 html body #approche .approche-text .ap-studio{margin:1.6rem 0 0;color:rgba(17,17,17,.72);text-align:center;text-align-last:center;-webkit-hyphens:manual;hyphens:manual}
-@media (min-width:900px){#approche .ac-head{margin-bottom:2.3rem}#approche .ac-head::after{margin-top:1.6rem}.ap-rows{width:min(960px,90vw);margin-top:2.3rem}}
+/* Ordinateur (Louis 2027-01-01) : paragraphes plus larges, plus d'air avant les colonnes, et la section
+   occupe tout l'écran, centrée entre les deux barres ; les espaces suivent la hauteur de la fenêtre */
+@media (min-width:900px){
+#approche{min-height:100vh!important;min-height:100dvh!important;padding:5.6rem 2rem 5.2rem!important}
+.approche-inner{max-width:min(880px,84vw)!important}
+#approche .ac-head{margin-bottom:clamp(1.9rem,4.4vh,3.6rem)}
+#approche .ac-head::after{margin-top:clamp(1.3rem,2.6vh,2.1rem)}
+#approche .approche-text p:first-child{font-size:clamp(1.08rem,1.3vw,1.32rem)}
+html body #approche .approche-text .ap-studio{margin:clamp(1.3rem,2.8vh,2.3rem) 0 0;font-size:clamp(.95rem,1.05vw,1rem)}
+#approche .approche-text p:first-child a{white-space:nowrap}
+.ap-rows{width:min(1000px,90vw);margin-top:clamp(2.6rem,6.6vh,5.6rem)}
+}
 </style>
 <script type="application/ld+json">
 {
