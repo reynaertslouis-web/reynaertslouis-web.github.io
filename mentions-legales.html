@@ -16,8 +16,17 @@
 <meta property="og:title" content="Mentions légales — Louis Reynaerts Architecture">
 <meta property="og:description" content="Mentions légales de Louis Reynaerts Architecture, agence d'architecture à Uccle, Bruxelles.">
 <meta property="og:url" content="https://www.louisreynaerts.com/mentions-legales.html">
+<meta property="og:image" content="https://www.louisreynaerts.com/images/residence-aurore-facade-rhode-saint-genese.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="893">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="fr_BE">
+<link rel="preload" href="fonts/lora-italique.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/lora-romain.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Lora';font-style:normal;font-weight:400 600;font-display:swap;src:url('fonts/lora-romain.woff2') format('woff2')}
+@font-face{font-family:'Lora';font-style:italic;font-weight:400;font-display:swap;src:url('fonts/lora-italique.woff2') format('woff2')}
+
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
   --bg:#f7f5f2;
@@ -230,6 +239,70 @@ body{
 }
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+/* ══ direction artistique unique : mêmes règles que Approche / Contact sur l'accueil (2026-12-26) ══ */
+.menu-link{font-size:3rem}
+.ac-head{margin:0 auto 3rem;text-align:center}
+.ac-head::after{content:'';display:block;width:2rem;height:1px;background:rgba(17,17,17,.28);margin:2rem auto 0}
+.ac-k{font-family:var(--sans);font-size:.68rem;line-height:1.6;letter-spacing:.26em;font-weight:500;text-transform:uppercase;color:var(--ink);margin:0 0 1rem;padding-left:.26em}
+.project-title,.faq-title,.legal-title{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1.8rem,2.8vw,2.5rem);line-height:1.22;color:var(--ink);text-align:center;margin:0}
+.project-meta{font-family:var(--serif);font-style:italic;font-size:.98rem;line-height:1.6;color:var(--mid);margin:.9rem 0 0}
+/* texte : chapeau, puis corps plus petit et plus doux */
+.project-text{max-width:640px;margin:0 auto 3.6rem}
+.project-text p{font-size:clamp(.95rem,1.05vw,1.02rem);line-height:1.95;color:rgba(17,17,17,.8);margin:0 0 1.7rem;text-wrap:pretty}
+.project-text p:first-child{font-size:clamp(1.05rem,1.3vw,1.2rem);line-height:1.85;color:var(--ink);margin-bottom:2.3rem}
+.project-text p:last-child{margin-bottom:0}
+.project-text a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(17,17,17,.3)}
+/* fiches : colonnes entre deux filets, comme les coordonnées de Contact */
+.project-specs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;margin:0 0 4.6rem;padding:0;border-top:1px solid rgba(17,17,17,.12);border-bottom:1px solid rgba(17,17,17,.12)}
+.spec-field{justify-content:flex-start;gap:.65rem;padding:1.7rem .7rem}
+.field-label,.related-label{font-family:var(--sans);font-size:.6rem;line-height:1.6;letter-spacing:.2em;text-transform:uppercase;color:var(--mid)}
+.field-value{font-size:clamp(.88rem,1vw,.95rem);line-height:1.55;color:rgba(17,17,17,.85)}
+.related-missions{margin:0 0 4.6rem;padding:1.7rem 1rem 1.8rem;border-top:1px solid rgba(17,17,17,.12);border-bottom:1px solid rgba(17,17,17,.12)}
+.related-label{margin:0 0 .8rem}
+.related-links{gap:.5rem 1.9rem}
+.related-links a{font-family:var(--serif);font-style:normal;font-size:clamp(.88rem,1vw,.95rem);line-height:1.8;color:rgba(17,17,17,.82);text-decoration:none;border-bottom:1px solid rgba(17,17,17,.3)}
+/* légende des plans : même italique grise que les légendes du diaporama */
+.plan-caption,.archive-caption,.elevation-caption{font-family:var(--serif);font-style:italic;font-size:clamp(.8rem,.95vw,.9rem);line-height:1.6;letter-spacing:0;color:var(--mid)}
+/* appel au contact : même suite que Contact (titre, « offerte » en italique grise, lien) */
+.project-cta-title{font-size:clamp(1.35rem,1.9vw,1.7rem);line-height:1.25;margin:0}
+.contact-offer{font-family:var(--serif);font-style:italic;font-size:.98rem;line-height:1.6;color:var(--mid);margin:.7rem 0 2.2rem}
+.contact-cta{font-size:clamp(1.05rem,1.4vw,1.2rem)}
+.page-footer{margin-top:5.5rem;text-align:center}
+/* FAQ et mentions légales : même entrée, même haut de page que les autres */
+.faq-page,.legal-page{min-height:0;display:block;padding:9rem 2rem 8rem}
+.faq-inner,.legal-inner{margin:0 auto}
+.faq-list,.faq-item{border-color:rgba(17,17,17,.12)}
+.faq-question{font-size:clamp(.98rem,1.15vw,1.08rem);line-height:1.5}
+.faq-answer p,.legal-section p{font-size:clamp(.92rem,1vw,.98rem);line-height:1.85;color:rgba(17,17,17,.8)}
+.legal-section h2{font-size:.6rem;letter-spacing:.2em}
+.legal-section a{text-decoration:none;border-bottom:1px solid rgba(17,17,17,.3)}
+@media (max-width:640px){
+  .menu-link{font-size:2rem}
+  .project-page,.faq-page,.legal-page{padding:6.6rem 1.6rem 8rem}
+  .back-link{margin-bottom:2.2rem}
+  .ac-head{margin-bottom:1.8rem}
+  .ac-head::after{display:none}
+  .ac-k{font-size:.62rem;margin-bottom:.55rem}
+  .project-title,.faq-title,.legal-title{font-size:1.3rem;line-height:1.25}
+  .project-meta{font-size:.9rem;margin-top:.5rem}
+  .project-text{margin-bottom:2.6rem}
+  .project-text p{font-size:.93rem;line-height:1.85}
+  .project-text p:first-child{font-size:1rem;line-height:1.8;margin-bottom:1.7rem}
+  /* photos bord à bord, comme le diaporama de l'accueil ; plans entiers, dans la marge */
+  .project-hero:not(.plan-hero):not(.archive-hero):not(.elevation-hero){width:auto;margin:0 -1.6rem 2.6rem;aspect-ratio:4/3}
+  .project-gallery{width:auto;margin:0 -1.6rem 2.6rem}
+  .project-specs{display:block;margin-bottom:3.2rem}
+  .spec-field{padding:1.1rem 0;gap:.55rem}
+  .spec-field+.spec-field{border-top:1px solid rgba(17,17,17,.12)}
+  .field-value,.related-links a{font-size:.9rem}
+  .related-missions{margin-bottom:3.2rem;padding:1.1rem 0 1.2rem}
+  .related-links{gap:.4rem 1.4rem}
+  .project-cta-title{font-size:1.3rem}
+  .contact-offer{font-size:.9rem;margin:.5rem 0 1.8rem}
+  .page-footer{margin-top:4rem}
+}
 </style>
 </head>
 <body>
@@ -237,24 +310,27 @@ body{
 <div class="topbar">
   <a id="top-logo" href="index.html#projets">LR</a>
   <div class="topbar-right">
-    <a id="rdv-link" href="https://calendly.com/louisreynaerts-info/30min?month=2026-08" target="_blank" rel="noopener">Prendre rendez-vous</a>
+    <a id="rdv-link" href="https://calendly.com/louisreynaerts-info/30min" target="_blank" rel="noopener">Prendre rendez-vous</a>
     <button id="menu-toggle" aria-label="Menu"><span></span><span></span></button>
   </div>
 </div>
 
 <main class="legal-page">
   <div class="legal-inner">
-    <h1 class="legal-title">Mentions légales</h1>
+    <div class="ac-head">
+      <p class="ac-k">Informations</p>
+      <h1 class="legal-title">Mentions légales</h1>
+    </div>
 
     <div class="legal-section">
       <h2>Éditeur du site</h2>
-      <p>Louis Reynaerts Architecture, architecte indépendant, dont l'adresse est établie Chaussée de Waterloo 792, 1180 Uccle, Belgique. Numéro d'entreprise (BCE) : BE 0777.523.096.</p>
-      <p>Contact : <a href="mailto:info@louisreynaerts.com">info@louisreynaerts.com</a> — +32 491 04 71 22.</p>
+      <p>Louis Reynaerts Architecture, architecte indépendant, dont l’adresse est établie Chaussée de Waterloo 792, 1180 Uccle, Belgique. Numéro d’entreprise (BCE) : BE 0777.523.096.</p>
+      <p>Contact : <a href="mailto:info@louisreynaerts.com">info@louisreynaerts.com</a> — +32 491 04 71 22.</p>
     </div>
 
     <div class="legal-section">
       <h2>Qualité professionnelle</h2>
-      <p>Louis Reynaerts est inscrit au tableau de l'Ordre des Architectes de Bruxelles-Capitale et du Brabant wallon sous le numéro 3004668. L'exercice de la profession est régi par les règles déontologiques disponibles sur <a href="https://ordredesarchitectes.be" target="_blank" rel="noopener">ordredesarchitectes.be</a>.</p>
+      <p>Louis Reynaerts est inscrit au tableau de l’Ordre des Architectes de Bruxelles-Capitale et du Brabant wallon sous le numéro 3004668. L’exercice de la profession est régi par les règles déontologiques disponibles sur <a href="https://ordredesarchitectes.be" target="_blank" rel="noopener">ordredesarchitectes.be</a>.</p>
     </div>
 
     <div class="legal-section">
@@ -264,26 +340,26 @@ body{
 
     <div class="legal-section">
       <h2>Propriété intellectuelle</h2>
-      <p>L'ensemble des contenus présents sur ce site — textes, images, rendus, photographies, visuels et éléments graphiques — est la propriété exclusive de Louis Reynaerts Architecture et est protégé par le droit d'auteur belge et international. Toute reproduction, représentation ou réutilisation, totale ou partielle, sans autorisation écrite préalable, est interdite.</p>
+      <p>L’ensemble des contenus présents sur ce site — textes, images, rendus, photographies, visuels et éléments graphiques — est la propriété exclusive de Louis Reynaerts Architecture et est protégé par le droit d’auteur belge et international. Toute reproduction, représentation ou réutilisation, totale ou partielle, sans autorisation écrite préalable, est interdite.</p>
     </div>
 
     <div class="legal-section">
       <h2>Données personnelles</h2>
-      <p>Ce site ne collecte aucune donnée personnelle de façon directe. La prise de rendez-vous s'effectue via Calendly, soumis à sa propre politique de confidentialité.</p>
-      <p>Conformément au Règlement général sur la protection des données (RGPD), vous disposez d'un droit d'accès, de rectification et de suppression des données vous concernant, que vous pouvez exercer en écrivant à <a href="mailto:info@louisreynaerts.com">info@louisreynaerts.com</a>.</p>
+      <p>Ce site ne collecte aucune donnée personnelle de façon directe. La prise de rendez-vous s’effectue via Calendly, soumis à sa propre politique de confidentialité.</p>
+      <p>Conformément au Règlement général sur la protection des données (RGPD), vous disposez d’un droit d’accès, de rectification et de suppression des données vous concernant, que vous pouvez exercer en écrivant à <a href="mailto:info@louisreynaerts.com">info@louisreynaerts.com</a>.</p>
     </div>
 
     <div class="legal-section">
       <h2>Cookies</h2>
-      <p>Seuls des cookies techniques, strictement nécessaires au bon fonctionnement du site, sont utilisés. Aucun cookie de suivi ou publicitaire n'est déposé par Louis Reynaerts Architecture. Calendly peut, de son côté, déposer ses propres cookies lors de la prise de rendez-vous, conformément à sa propre politique.</p>
+      <p>Seuls des cookies techniques, strictement nécessaires au bon fonctionnement du site, sont utilisés. Aucun cookie de suivi ou publicitaire n’est déposé par Louis Reynaerts Architecture. Calendly peut, de son côté, déposer ses propres cookies lors de la prise de rendez-vous, conformément à sa propre politique.</p>
     </div>
 
     <div class="legal-section">
       <h2>Responsabilité</h2>
-      <p>Louis Reynaerts Architecture s'efforce d'assurer l'exactitude des informations publiées sur ce site, sans toutefois garantir qu'elles soient exhaustives ou à jour, et se réserve le droit de les modifier à tout moment.</p>
+      <p>Louis Reynaerts Architecture s’efforce d’assurer l’exactitude des informations publiées sur ce site, sans toutefois garantir qu’elles soient exhaustives ou à jour, et se réserve le droit de les modifier à tout moment.</p>
     </div>
 
-    <p class="page-footer">© 2026 Louis Reynaerts Architecture · <a href="index.html#contact">Contact</a></p>
+    <p class="page-footer">© 2027 Louis Reynaerts Architecture · <a href="index.html#contact">Contact</a></p>
   </div>
 </main>
 
@@ -316,13 +392,13 @@ function openMenu(){
   var hbgRect = menuToggleBtn.getBoundingClientRect();
   var cx = hbgRect.left + hbgRect.width / 2 - 10;
   var cy = hbgRect.top + hbgRect.height / 2 - 10;
-  var linkStyle='font-family:Georgia,serif;font-size:3rem;color:#111;text-decoration:none;letter-spacing:-.02em;display:block';
+  var linkStyle='font-family:Georgia,serif;color:#111;text-decoration:none;letter-spacing:-.02em;display:block';
   var m=document.createElement('div');
   m.style.cssText='position:fixed;inset:0;background:#f7f5f2;z-index:1001;display:flex;flex-direction:column;justify-content:center;padding:2.5rem;gap:2rem;opacity:0;transition:opacity .35s ease';
   m.innerHTML=`
-    <a href="index.html#projets" style="${linkStyle}">Projets,</a>
-    <a href="index.html#approche" style="${linkStyle}">Approche,</a>
-    <a href="index.html#contact" style="${linkStyle}">Contact,</a>
+    <a href="index.html#projets" class="menu-link" style="${linkStyle}">Projets,</a>
+    <a href="index.html#approche" class="menu-link" style="${linkStyle}">Approche,</a>
+    <a href="index.html#contact" class="menu-link" style="${linkStyle}">Contact,</a>
     <a href="faq.html" class="menu-link-faq" style="text-decoration:none;display:block">FAQ</a>
     <button class="menu-cross" aria-label="Fermer le menu" style="position:fixed;left:${cx}px;top:${cy}px"><span></span><span></span></button>
   `;

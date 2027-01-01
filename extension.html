@@ -16,8 +16,17 @@
 <meta property="og:title" content="Architecte extension à Uccle — Louis Reynaerts">
 <meta property="og:description" content="Architecte spécialisé en extension de maisons à Uccle, Ixelles, Woluwe-Saint-Pierre et Saint-Gilles, et en extension de villas à Waterloo et Rhode-Saint-Genèse.">
 <meta property="og:url" content="https://www.louisreynaerts.com/extension.html">
+<meta property="og:image" content="https://www.louisreynaerts.com/images/residence-aurore-facade-rhode-saint-genese.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="893">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="fr_BE">
+<link rel="preload" href="fonts/lora-italique.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/lora-romain.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Lora';font-style:normal;font-weight:400 600;font-display:swap;src:url('fonts/lora-romain.woff2') format('woff2')}
+@font-face{font-family:'Lora';font-style:italic;font-weight:400;font-display:swap;src:url('fonts/lora-italique.woff2') format('woff2')}
+
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
   --bg:#f7f5f2;
@@ -299,6 +308,70 @@ body{
 }
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+/* ══ direction artistique unique : mêmes règles que Approche / Contact sur l'accueil (2026-12-26) ══ */
+.menu-link{font-size:3rem}
+.ac-head{margin:0 auto 3rem;text-align:center}
+.ac-head::after{content:'';display:block;width:2rem;height:1px;background:rgba(17,17,17,.28);margin:2rem auto 0}
+.ac-k{font-family:var(--sans);font-size:.68rem;line-height:1.6;letter-spacing:.26em;font-weight:500;text-transform:uppercase;color:var(--ink);margin:0 0 1rem;padding-left:.26em}
+.project-title,.faq-title,.legal-title{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1.8rem,2.8vw,2.5rem);line-height:1.22;color:var(--ink);text-align:center;margin:0}
+.project-meta{font-family:var(--serif);font-style:italic;font-size:.98rem;line-height:1.6;color:var(--mid);margin:.9rem 0 0}
+/* texte : chapeau, puis corps plus petit et plus doux */
+.project-text{max-width:640px;margin:0 auto 3.6rem}
+.project-text p{font-size:clamp(.95rem,1.05vw,1.02rem);line-height:1.95;color:rgba(17,17,17,.8);margin:0 0 1.7rem;text-wrap:pretty}
+.project-text p:first-child{font-size:clamp(1.05rem,1.3vw,1.2rem);line-height:1.85;color:var(--ink);margin-bottom:2.3rem}
+.project-text p:last-child{margin-bottom:0}
+.project-text a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(17,17,17,.3)}
+/* fiches : colonnes entre deux filets, comme les coordonnées de Contact */
+.project-specs{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;margin:0 0 4.6rem;padding:0;border-top:1px solid rgba(17,17,17,.12);border-bottom:1px solid rgba(17,17,17,.12)}
+.spec-field{justify-content:flex-start;gap:.65rem;padding:1.7rem .7rem}
+.field-label,.related-label{font-family:var(--sans);font-size:.6rem;line-height:1.6;letter-spacing:.2em;text-transform:uppercase;color:var(--mid)}
+.field-value{font-size:clamp(.88rem,1vw,.95rem);line-height:1.55;color:rgba(17,17,17,.85)}
+.related-missions{margin:0 0 4.6rem;padding:1.7rem 1rem 1.8rem;border-top:1px solid rgba(17,17,17,.12);border-bottom:1px solid rgba(17,17,17,.12)}
+.related-label{margin:0 0 .8rem}
+.related-links{gap:.5rem 1.9rem}
+.related-links a{font-family:var(--serif);font-style:normal;font-size:clamp(.88rem,1vw,.95rem);line-height:1.8;color:rgba(17,17,17,.82);text-decoration:none;border-bottom:1px solid rgba(17,17,17,.3)}
+/* légende des plans : même italique grise que les légendes du diaporama */
+.plan-caption,.archive-caption,.elevation-caption{font-family:var(--serif);font-style:italic;font-size:clamp(.8rem,.95vw,.9rem);line-height:1.6;letter-spacing:0;color:var(--mid)}
+/* appel au contact : même suite que Contact (titre, « offerte » en italique grise, lien) */
+.project-cta-title{font-size:clamp(1.35rem,1.9vw,1.7rem);line-height:1.25;margin:0}
+.contact-offer{font-family:var(--serif);font-style:italic;font-size:.98rem;line-height:1.6;color:var(--mid);margin:.7rem 0 2.2rem}
+.contact-cta{font-size:clamp(1.05rem,1.4vw,1.2rem)}
+.page-footer{margin-top:5.5rem;text-align:center}
+/* FAQ et mentions légales : même entrée, même haut de page que les autres */
+.faq-page,.legal-page{min-height:0;display:block;padding:9rem 2rem 8rem}
+.faq-inner,.legal-inner{margin:0 auto}
+.faq-list,.faq-item{border-color:rgba(17,17,17,.12)}
+.faq-question{font-size:clamp(.98rem,1.15vw,1.08rem);line-height:1.5}
+.faq-answer p,.legal-section p{font-size:clamp(.92rem,1vw,.98rem);line-height:1.85;color:rgba(17,17,17,.8)}
+.legal-section h2{font-size:.6rem;letter-spacing:.2em}
+.legal-section a{text-decoration:none;border-bottom:1px solid rgba(17,17,17,.3)}
+@media (max-width:640px){
+  .menu-link{font-size:2rem}
+  .project-page,.faq-page,.legal-page{padding:6.6rem 1.6rem 8rem}
+  .back-link{margin-bottom:2.2rem}
+  .ac-head{margin-bottom:1.8rem}
+  .ac-head::after{display:none}
+  .ac-k{font-size:.62rem;margin-bottom:.55rem}
+  .project-title,.faq-title,.legal-title{font-size:1.3rem;line-height:1.25}
+  .project-meta{font-size:.9rem;margin-top:.5rem}
+  .project-text{margin-bottom:2.6rem}
+  .project-text p{font-size:.93rem;line-height:1.85}
+  .project-text p:first-child{font-size:1rem;line-height:1.8;margin-bottom:1.7rem}
+  /* photos bord à bord, comme le diaporama de l'accueil ; plans entiers, dans la marge */
+  .project-hero:not(.plan-hero):not(.archive-hero):not(.elevation-hero){width:auto;margin:0 -1.6rem 2.6rem;aspect-ratio:4/3}
+  .project-gallery{width:auto;margin:0 -1.6rem 2.6rem}
+  .project-specs{display:block;margin-bottom:3.2rem}
+  .spec-field{padding:1.1rem 0;gap:.55rem}
+  .spec-field+.spec-field{border-top:1px solid rgba(17,17,17,.12)}
+  .field-value,.related-links a{font-size:.9rem}
+  .related-missions{margin-bottom:3.2rem;padding:1.1rem 0 1.2rem}
+  .related-links{gap:.4rem 1.4rem}
+  .project-cta-title{font-size:1.3rem}
+  .contact-offer{font-size:.9rem;margin:.5rem 0 1.8rem}
+  .page-footer{margin-top:4rem}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -341,7 +414,7 @@ body{
 <div class="topbar">
   <a id="top-logo" href="index.html#projets">LR</a>
   <div class="topbar-right">
-    <a id="rdv-link" href="https://calendly.com/louisreynaerts-info/30min?month=2026-08" target="_blank" rel="noopener">Prendre rendez-vous</a>
+    <a id="rdv-link" href="https://calendly.com/louisreynaerts-info/30min" target="_blank" rel="noopener">Prendre rendez-vous</a>
     <button id="menu-toggle" aria-label="Menu"><span></span><span></span></button>
   </div>
 </div>
@@ -350,14 +423,17 @@ body{
   <div class="project-inner">
     <a class="back-link" href="index.html#approche">← Notre approche</a>
 
-    <h1 class="project-title">L'extension</h1>
-    <p class="project-meta">Agrandir sans dénaturer</p>
+    <div class="ac-head">
+      <p class="ac-k">Expertise</p>
+      <h1 class="project-title">L’extension</h1>
+      <p class="project-meta">Agrandir sans dénaturer</p>
+    </div>
 
     <div class="project-text">
-      <p>Étendre une maison, c'est composer avec une mémoire&nbsp;: préserver ce qui fait son caractère, tout en lui offrant des espaces neufs, plus lumineux, plus généreux, à la mesure des usages d'aujourd'hui. Chez Louis Reynaerts Architecture, chaque extension se pense comme un dialogue entre l'ancien et le neuf, jamais comme une simple addition de mètres carrés.</p>
-      <p>Nos extensions concernent aussi bien des villas et maisons unifamiliales que des maisons de maître ou des résidences d'exception. Selon les projets, le volume ajouté assume sa contemporanéité — grandes baies vitrées, matières sobres — ou se fond au contraire dans l'écriture existante, au gré du contexte, du voisinage et des attentes du maître d'ouvrage.</p>
-      <p>En tant qu'architecte basé à Uccle et à Waterloo, l'agence accompagne principalement des extensions de maisons à Uccle, Ixelles, Woluwe-Saint-Pierre et Saint-Gilles. Les extensions de villas à Waterloo et à Rhode-Saint-Genèse font également partie de nos spécialités, et nous restons disponibles pour des projets ailleurs en Belgique et à l'étranger.</p>
-      <p>Voir un exemple récent d'extension : <a href="extension-maison-maitre-uccle.html">Maison de maître, Uccle</a>.</p>
+      <p>Étendre une maison, c’est composer avec une mémoire&nbsp;: préserver ce qui fait son caractère, tout en lui offrant des espaces neufs, plus lumineux, plus généreux, à la mesure des usages d’aujourd’hui. Chez Louis Reynaerts Architecture, chaque extension se pense comme un dialogue entre l’ancien et le neuf, jamais comme une simple addition de mètres carrés.</p>
+      <p>Nos extensions concernent aussi bien des villas et maisons unifamiliales que des maisons de maître ou des résidences d’exception. Selon les projets, le volume ajouté assume sa contemporanéité — grandes baies vitrées, matières sobres — ou se fond au contraire dans l’écriture existante, au gré du contexte, du voisinage et des attentes du maître d’ouvrage.</p>
+      <p>En tant qu’architecte basé à Uccle et à Waterloo, l’agence accompagne principalement des extensions de maisons à Uccle, Ixelles, Woluwe-Saint-Pierre et Saint-Gilles. Les extensions de villas à Waterloo et à Rhode-Saint-Genèse font également partie de nos spécialités, et nous restons disponibles pour des projets ailleurs en Belgique et à l’étranger.</p>
+      <p>Voir un exemple récent d’extension : <a href="extension-maison-maitre-uccle.html">Maison de maître, Uccle</a>.</p>
     </div>
 
     <div class="related-missions">
@@ -367,16 +443,17 @@ body{
       <a href="renovation.html">La rénovation</a>
       <a href="surelevation.html">La surélévation</a>
       <a href="conception-architecturale.html">La conception architecturale</a>
+      <a href="immersion.html">La visite en réalité virtuelle</a>
       </div>
     </div>
 
     <div class="project-cta">
-      <p class="project-cta-kicker">Première consultation offerte</p>
-      <p class="project-cta-title">Un projet ? Parlons-en.</p>
+      <p class="project-cta-title">Un projet ? Parlons-en</p>
+      <p class="contact-offer">Première consultation offerte</p>
       <a class="contact-cta" href="index.html#contact">Nous contacter</a>
     </div>
 
-    <p class="page-footer">© 2026 Louis Reynaerts Architecture · <a href="mentions-legales.html">Mentions légales</a></p>
+    <p class="page-footer">© 2027 Louis Reynaerts Architecture · <a href="mentions-legales.html">Mentions légales</a></p>
   </div>
 </main>
 
@@ -409,13 +486,13 @@ function openMenu(){
   var hbgRect = menuToggleBtn.getBoundingClientRect();
   var cx = hbgRect.left + hbgRect.width / 2 - 10;
   var cy = hbgRect.top + hbgRect.height / 2 - 10;
-  var linkStyle='font-family:Georgia,serif;font-size:3rem;color:#111;text-decoration:none;letter-spacing:-.02em;display:block';
+  var linkStyle='font-family:Georgia,serif;color:#111;text-decoration:none;letter-spacing:-.02em;display:block';
   var m=document.createElement('div');
   m.style.cssText='position:fixed;inset:0;background:#f7f5f2;z-index:1001;display:flex;flex-direction:column;justify-content:center;padding:2.5rem;gap:2rem;opacity:0;transition:opacity .35s ease';
   m.innerHTML=`
-    <a href="index.html#projets" style="${linkStyle}">Projets,</a>
-    <a href="index.html#approche" style="${linkStyle}">Approche,</a>
-    <a href="index.html#contact" style="${linkStyle}">Contact,</a>
+    <a href="index.html#projets" class="menu-link" style="${linkStyle}">Projets,</a>
+    <a href="index.html#approche" class="menu-link" style="${linkStyle}">Approche,</a>
+    <a href="index.html#contact" class="menu-link" style="${linkStyle}">Contact,</a>
     <a href="faq.html" class="menu-link-faq" style="text-decoration:none;display:block">FAQ</a>
     <button class="menu-cross" aria-label="Fermer le menu" style="position:fixed;left:${cx}px;top:${cy}px"><span></span><span></span></button>
   `;
