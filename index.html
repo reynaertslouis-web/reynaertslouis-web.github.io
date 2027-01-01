@@ -1179,6 +1179,16 @@ html.splash-interactive #imm-sec.show{pointer-events:auto}
   #mobile-projects .mp-imm{-webkit-tap-highlight-color:transparent}
   #mobile-projects .mp-imm .mp-media{background:#2a2622}
 }
+/* mobile, Safari iPhone : tout calque en position:fixed touchant le bas de l'écran, même invisible,
+   fait peindre une bande unie derrière la barre de Safari. L'écran d'ouverture n'est donc jamais fixed ici,
+   et se réduit à rien une fois terminé (le h1 qu'il contient reste dans la page). Ne pas remettre de
+   calque fixed en bas de l'écran sur mobile (Louis 2027-01-01) */
+@media (max-width:640px){
+  html.intro-lock body{position:relative;inset:auto;height:100vh;overflow:hidden;overflow:clip}
+  #splash{position:absolute;inset:0 0 auto 0;height:100vh}
+  #splash-center{top:50vh;top:50dvh}
+  html.splash-parti #splash{right:auto;width:1px;height:1px;overflow:hidden;background:none}
+}
 /* mobile : la barre de contact n'est plus fixée à l'écran, elle est posée tout en bas de la page (Louis 2027-01-01) */
 @media (max-width:640px){
   body{position:relative}
@@ -1861,6 +1871,8 @@ if(topLogo){
     if(window.matchMedia && window.matchMedia('(max-width:640px)').matches){
       splashDismissedMobile = true;
       syncSplashOpacity();
+      // une fois le fondu (.25s) terminé, le calque est retiré pour de bon (voir html.splash-parti)
+      setTimeout(function(){ document.documentElement.classList.add('splash-parti'); }, 350);
     }
 
     // les photos/légendes du diaporama (desktop) et les projets de la
